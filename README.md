@@ -13,9 +13,9 @@
 | 至少两个框架数据集 | MovieLens-1M、Grocery |
 | 实验结果和分析 | `results/`、`ReChorus/log/` 和 `reports/` |
 | 项目说明 | 本文件 |
-| 复现报告 | `reports/` 中的 Word 文档 |
+| 复现报告与代码仓库 | 报告见 `reports/`；GitHub 仓库：[denoising-neural-reranker-for-recommender-systems-Paper-Conference](https://github.com/1904006941wang-wq/denoising-neural-reranker-for-recommender-systems-Paper-Conference) |
 
-课程要求中的报告篇幅为 3000 至 5000 字，并需包含背景、建模、实验分析、结论和小组分工。我还需要按实际分工补充组员信息，并在代码上传后把仓库地址写入报告；提交前会再核对篇幅和压缩包命名。
+课程要求中的报告篇幅为 3000 至 5000 字，并需包含背景、建模、实验分析、结论和小组分工。我已把代码仓库发布到 GitHub；提交前还要按实际分工补充组员信息，并核对篇幅和压缩包命名。
 
 ## 目录结构
 
