@@ -1,0 +1,93 @@
+INFO:root:Namespace(model_name='PRM', model_mode='General')
+INFO:root:--------------------------------------------- BEGIN: 2026-12-09 17:23:11 ---------------------------------------------
+INFO:root:
+=====================================
+ Arguments          | Values         
+=====================================
+ batch_size         | 256           
+ data_appendix      |               
+ dataset            | ml-1m         
+ dropout            | 0             
+ early_stop         | 1             
+ emb_size           | 128           
+ epoch              | 2             
+ eval_batch_size    | 512           
+ gpu                | 0             
+ impression_idkey   | impression_id 
+ l2                 | 0.0001        
+ loss_n             | BPR           
+ lr                 | 0.001         
+ main_metric        | NDCG@6        
+ n_blocks           | 2             
+ num_heads          | 4             
+ num_hidden_unit    | 128           
+ num_neg            | 1             
+ num_workers        | 0             
+ optimizer          | Adam          
+ random_seed        | 20261209      
+ ranker_config_file | dnr_bprmf.yaml
+ ranker_model_file  | BPRMF_ml-1m.pt
+ ranker_name        | BPRMF         
+ save_final_results | 1             
+ test_all           | 0             
+ test_max_neg_item  | 49            
+ test_max_pos_item  | 1             
+ topk               | 5,6,10        
+ train_max_neg_item | 49            
+ train_max_pos_item | 1             
+ tuneranker         | 0             
+=====================================
+INFO:root:Device: cpu
+INFO:root:Reading data from "../../datasets/processed", dataset = "ml-1m" 
+INFO:root:Counting dataset statistics...
+INFO:root:Update impression data -- "# user": 6034, "# item": 3125, "# entry": 10556100
+INFO:root:"# positive interaction": 211122 (2.0%)
+INFO:root:Merging candidate rows by impression_id...
+INFO:root:train impression requests: 93849
+INFO:root:dev impression requests: 57153
+INFO:root:test impression requests: 60120
+INFO:root:Save corpus to ../../datasets/processed\ml-1m\ImpressionReader.pkl
+INFO:root:Load model from ./model/BPRMFImpression/BPRMF_ml-1m.pt
+INFO:root:#params: 667905
+INFO:root:PRMGeneral(
+  (ranker): BPRMFImpression(
+    (u_embeddings): Embedding(6035, 128)
+    (i_embeddings): Embedding(3126, 128)
+  )
+  (i_embeddings): Embedding(3126, 128)
+  (ordinal_position_embedding): Embedding(50, 384)
+  (rFF0): Linear(in_features=384, out_features=128, bias=True)
+  (encoder): ModuleList(
+    (0-1): 2 x TransformerEncoderLayer(
+      (self_attn): MultiheadAttention(
+        (out_proj): NonDynamicallyQuantizableLinear(in_features=128, out_features=128, bias=True)
+      )
+      (linear1): Linear(in_features=128, out_features=128, bias=True)
+      (dropout): Dropout(p=0, inplace=False)
+      (linear2): Linear(in_features=128, out_features=128, bias=True)
+      (norm1): LayerNorm((128,), eps=1e-05, elementwise_affine=True)
+      (norm2): LayerNorm((128,), eps=1e-05, elementwise_affine=True)
+      (dropout1): Dropout(p=0, inplace=False)
+      (dropout2): Dropout(p=0, inplace=False)
+    )
+  )
+  (rFF1): Linear(in_features=128, out_features=1, bias=True)
+)
+INFO:root:Test Before Training: (HR@5:0.0994,MAP@5:0.0463,NDCG@5:0.0593,HR@6:0.1201,MAP@6:0.0497,NDCG@6:0.0667,HR@10:0.1994,MAP@10:0.0592,NDCG@10:0.0912)
+INFO:root:Optimizer: Adam
+INFO:root:Epoch 1     loss=0.6312 [87.6 s]	dev=(HR@6:0.3496,MAP@6:0.1762,NDCG@6:0.2183) [15.5 s] *
+INFO:root:Epoch 2     loss=0.6241 [84.3 s]	dev=(HR@6:0.3517,MAP@6:0.1778,NDCG@6:0.2201) [15.0 s] *
+INFO:root:Early stop at 2 based on dev result.
+INFO:root:
+Best Iter(dev)=    2	 dev=(HR@6:0.3517,MAP@6:0.1778,NDCG@6:0.2201) [202.4 s] 
+INFO:root:Load model from ../model/PRMGeneral/PRMGeneral__ml-1m__20261209__lr=0.001__l2=0.0001__tuneranker=0.pt
+INFO:root:
+Dev  After Training: (HR@5:0.3131,MAP@5:0.1714,NDCG@5:0.2063,HR@6:0.3517,MAP@6:0.1778,NDCG@6:0.2201,HR@10:0.4802,MAP@10:0.1934,NDCG@10:0.2601)
+INFO:root:
+Test After Training: (HR@5:0.2735,MAP@5:0.1469,NDCG@5:0.1781,HR@6:0.3117,MAP@6:0.1532,NDCG@6:0.1917,HR@10:0.4353,MAP@10:0.1682,NDCG@10:0.2301)
+INFO:root:Saving all recommendation results to: ../log/PRMGeneral\PRMGeneral__ml-1m__20261209__lr=0\rec-PRMGeneral-dev.csv
+INFO:root:dev Prediction results saved!
+INFO:root:Saving all recommendation results to: ../log/PRMGeneral\PRMGeneral__ml-1m__20261209__lr=0\rec-PRMGeneral-test.csv
+INFO:root:test Prediction results saved!
+INFO:root:
+--------------------------------------------- END: 2026-12-09 17:30:30 ---------------------------------------------

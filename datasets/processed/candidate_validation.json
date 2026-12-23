@@ -1,0 +1,54 @@
+{
+  "ml-1m": {
+    "train": {
+      "rows": 4692450,
+      "impressions": 93849,
+      "candidates_per_impression": 50,
+      "positive_per_impression": 1
+    },
+    "dev": {
+      "rows": 2857650,
+      "impressions": 57153,
+      "candidates_per_impression": 50,
+      "positive_per_impression": 1
+    },
+    "test": {
+      "rows": 3006000,
+      "impressions": 60120,
+      "candidates_per_impression": 50,
+      "positive_per_impression": 1
+    },
+    "temporal_check": {
+      "users_in_train_and_dev": 6027,
+      "users_in_dev_and_test": 6027,
+      "train_after_dev_violations": 0,
+      "dev_after_test_violations": 0
+    }
+  },
+  "grocery": {
+    "train": {
+      "rows": 893850,
+      "impressions": 17877,
+      "candidates_per_impression": 50,
+      "positive_per_impression": 1
+    },
+    "dev": {
+      "rows": 734050,
+      "impressions": 14681,
+      "candidates_per_impression": 50,
+      "positive_per_impression": 1
+    },
+    "test": {
+      "rows": 734050,
+      "impressions": 14681,
+      "candidates_per_impression": 50,
+      "positive_per_impression": 1
+    },
+    "temporal_check": {
+      "users_in_train_and_dev": 7957,
+      "users_in_dev_and_test": 14681,
+      "train_after_dev_violations": 0,
+      "dev_after_test_violations": 0
+    }
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "files": [
+    {
+      "path": "datasets\\raw\\ml1m_ratings.dat",
+      "url": "https://raw.githubusercontent.com/RecoHut-Datasets/movielens_1m/main/ml1m_ratings.dat",
+      "bytes": 21593504,
+      "sha256": "ce13de97736ed3d3337a2f8da0c246a3f5f75b761dbdbcdaebb05f9db33cf559"
+    },
+    {
+      "path": "datasets\\raw\\ml1m_items.dat",
+      "url": "https://raw.githubusercontent.com/RecoHut-Datasets/movielens_1m/main/ml1m_items.dat",
+      "bytes": 163604,
+      "sha256": "27736172f994cb702f6aac86245c31adae56d23a988ce3f58c0ab637cb5d52c8"
+    },
+    {
+      "path": "datasets\\raw\\ml1m_users.dat",
+      "url": "https://raw.githubusercontent.com/RecoHut-Datasets/movielens_1m/main/ml1m_users.dat",
+      "bytes": 110208,
+      "sha256": "fbe2fb078bfd114eb6eb69b1db20e6aad90794c26c05a09a4f8e3e9a190e969d"
+    },
+    {
+      "path": "datasets\\raw\\grocery_train.tsv",
+      "url": "https://raw.githubusercontent.com/THUwangcy/ReChorus/master/data/Grocery_and_Gourmet_Food/train.csv",
+      "bytes": 2575651,
+      "sha256": "75847958fbcfec35dd0a20bda43432c22a5d7e5b5fe571fef0b25ff580b475f4"
+    },
+    {
+      "path": "datasets\\raw\\grocery_dev.tsv",
+      "url": "https://raw.githubusercontent.com/THUwangcy/ReChorus/master/data/Grocery_and_Gourmet_Food/dev.csv",
+      "bytes": 8861707,
+      "sha256": "39a17a018a883991cce4404a0e9d38bc7f1fda09fb8fafabd3b3e5811fdb9c80"
+    },
+    {
+      "path": "datasets\\raw\\grocery_test.tsv",
+      "url": "https://raw.githubusercontent.com/THUwangcy/ReChorus/master/data/Grocery_and_Gourmet_Food/test.csv",
+      "bytes": 8861188,
+      "sha256": "3e0ac1cf6acc4e4a96964e7334a0a2f592097197ad36f25dc6b336154f834aa4"
+    },
+    {
+      "path": "datasets\\raw\\grocery_item_meta.tsv",
+      "url": "https://raw.githubusercontent.com/THUwangcy/ReChorus/master/data/Grocery_and_Gourmet_Food/item_meta.csv",
+      "bytes": 2275381,
+      "sha256": "35a7d55fb7024b3cf7937cbc424762bc1cb5ef1f41d49f5955011effcebf144c"
+    }
+  ],
+  "datasets": {
+    "MovieLens-1M": {
+      "interactions": 1000209,
+      "users": 6040,
+      "items": 3706,
+      "positive_rating_ge_4": 575281
+    },
+    "Grocery_and_Gourmet_Food": {
+      "train": {
+        "rows": 121892,
+        "users": 14681,
+        "items": 8687,
+        "columns": [
+          "user_id",
+          "item_id",
+          "time"
+        ]
+      },
+      "dev": {
+        "rows": 14681,
+        "users": 14681,
+        "items": 5443,
+        "columns": [
+          "user_id",
+          "item_id",
+          "time",
+          "neg_items"
+        ]
+      },
+      "test": {
+        "rows": 14681,
+        "users": 14681,
+        "items": 5230,
+        "columns": [
+          "user_id",
+          "item_id",
+          "time",
+          "neg_items"
+        ]
+      },
+      "item_meta": {
+        "rows": 8713,
+        "users": 0,
+        "items": 8713,
+        "columns": [
+          "item_id",
+          "i_category",
+          "r_complement",
+          "r_substitute"
+        ]
+      }
+    }
+  },
+  "sources_note": "MovieLens files come from a public RecoHut-Datasets mirror of MovieLens-1M; the ReChorus tutorial uses the same MovieLens-1M dataset. Grocery splits and metadata are copied from ReChorus. Candidate lists and retriever scores have not yet been generated."
+}

@@ -1,0 +1,7 @@
+﻿dataset,model,best_epoch,val_HR@6,val_MAP@6,val_NDCG@6,test_HR@6,test_MAP@6,test_NDCG@6,log
+MovieLens-1M,DNR,2,0.4514,0.2379,0.2898,0.4121,0.2208,0.2673,C:\Users\王博\Desktop\论文复现\ReChorus\log\DNRGeneral\DNRGeneral__ml-1m__20261209__lr=0.001__l2=0.0001__lambda_c=0.3__lambda_m=0.4__lambda_e=1.txt
+MovieLens-1M,PRM,2,0.3517,0.1778,0.2201,0.3117,0.1532,0.1917,C:\Users\王博\Desktop\论文复现\ReChorus\log\PRMGeneral\PRMGeneral__ml-1m__20261209__lr=0.001__l2=0.0001__tuneranker=0.txt
+MovieLens-1M,SetRank,2,0.3523,0.1775,0.2199,0.3108,0.152,0.1905,C:\Users\王博\Desktop\论文复现\ReChorus\log\SetRankGeneral\SetRankGeneral__ml-1m__20261209__lr=0.001__l2=0.0001__tuneranker=0.txt
+Grocery,DNR,2,0.6214,0.5154,0.5412,0.6158,0.5309,0.5516,C:\Users\王博\Desktop\论文复现\ReChorus\log\DNRGeneral\DNRGeneral__grocery__20261209__lr=0.001__l2=0.0001__lambda_c=0.3__lambda_m=0.4__lambda_e=1.txt
+Grocery,PRM,1,0.3454,0.1795,0.2199,0.3084,0.1568,0.1936,C:\Users\王博\Desktop\论文复现\ReChorus\log\PRMGeneral\PRMGeneral__grocery__20261209__lr=0.001__l2=0.0001__tuneranker=0.txt
+Grocery,SetRank,2,0.3401,0.1778,0.2173,0.2994,0.154,0.1894,C:\Users\王博\Desktop\论文复现\ReChorus\log\SetRankGeneral\SetRankGeneral__grocery__20261209__lr=0.001__l2=0.0001__tuneranker=0.txt

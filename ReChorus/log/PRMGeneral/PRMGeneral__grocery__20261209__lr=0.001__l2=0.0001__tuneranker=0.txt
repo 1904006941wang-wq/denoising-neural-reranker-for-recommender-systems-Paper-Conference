@@ -1,0 +1,93 @@
+INFO:root:Namespace(model_name='PRM', model_mode='General')
+INFO:root:--------------------------------------------- BEGIN: 2026-12-09 17:40:10 ---------------------------------------------
+INFO:root:
+=======================================
+ Arguments          | Values           
+=======================================
+ batch_size         | 256             
+ data_appendix      |                 
+ dataset            | grocery         
+ dropout            | 0               
+ early_stop         | 1               
+ emb_size           | 128             
+ epoch              | 2               
+ eval_batch_size    | 512             
+ gpu                | 0               
+ impression_idkey   | impression_id   
+ l2                 | 0.0001          
+ loss_n             | BPR             
+ lr                 | 0.001           
+ main_metric        | NDCG@6          
+ n_blocks           | 2               
+ num_heads          | 4               
+ num_hidden_unit    | 128             
+ num_neg            | 1               
+ num_workers        | 0               
+ optimizer          | Adam            
+ random_seed        | 20261209        
+ ranker_config_file | dnr_bprmf.yaml  
+ ranker_model_file  | BPRMF_grocery.pt
+ ranker_name        | BPRMF           
+ save_final_results | 1               
+ test_all           | 0               
+ test_max_neg_item  | 49              
+ test_max_pos_item  | 1               
+ topk               | 5,6,10          
+ train_max_neg_item | 49              
+ train_max_pos_item | 1               
+ tuneranker         | 0               
+=======================================
+INFO:root:Device: cpu
+INFO:root:Reading data from "../../datasets/processed", dataset = "grocery" 
+INFO:root:Counting dataset statistics...
+INFO:root:Update impression data -- "# user": 14681, "# item": 8713, "# entry": 2361950
+INFO:root:"# positive interaction": 47239 (2.0%)
+INFO:root:Merging candidate rows by impression_id...
+INFO:root:train impression requests: 17877
+INFO:root:dev impression requests: 14681
+INFO:root:test impression requests: 14681
+INFO:root:Save corpus to ../../datasets/processed\grocery\ImpressionReader.pkl
+INFO:root:Load model from ./model/BPRMFImpression/BPRMF_grocery.pt
+INFO:root:#params: 1383169
+INFO:root:PRMGeneral(
+  (ranker): BPRMFImpression(
+    (u_embeddings): Embedding(14682, 128)
+    (i_embeddings): Embedding(8714, 128)
+  )
+  (i_embeddings): Embedding(8714, 128)
+  (ordinal_position_embedding): Embedding(50, 384)
+  (rFF0): Linear(in_features=384, out_features=128, bias=True)
+  (encoder): ModuleList(
+    (0-1): 2 x TransformerEncoderLayer(
+      (self_attn): MultiheadAttention(
+        (out_proj): NonDynamicallyQuantizableLinear(in_features=128, out_features=128, bias=True)
+      )
+      (linear1): Linear(in_features=128, out_features=128, bias=True)
+      (dropout): Dropout(p=0, inplace=False)
+      (linear2): Linear(in_features=128, out_features=128, bias=True)
+      (norm1): LayerNorm((128,), eps=1e-05, elementwise_affine=True)
+      (norm2): LayerNorm((128,), eps=1e-05, elementwise_affine=True)
+      (dropout1): Dropout(p=0, inplace=False)
+      (dropout2): Dropout(p=0, inplace=False)
+    )
+  )
+  (rFF1): Linear(in_features=128, out_features=1, bias=True)
+)
+INFO:root:Test Before Training: (HR@5:0.1054,MAP@5:0.0483,NDCG@5:0.0623,HR@6:0.1272,MAP@6:0.0519,NDCG@6:0.0700,HR@10:0.2075,MAP@10:0.0615,NDCG@10:0.0949)
+INFO:root:Optimizer: Adam
+INFO:root:Epoch 1     loss=0.5942 [16.9 s]	dev=(HR@6:0.3454,MAP@6:0.1795,NDCG@6:0.2199) [2.3 s] *
+INFO:root:Epoch 2     loss=0.5398 [16.7 s]	dev=(HR@6:0.3413,MAP@6:0.1779,NDCG@6:0.2177) [4.9 s]
+INFO:root:Early stop at 2 based on dev result.
+INFO:root:
+Best Iter(dev)=    1	 dev=(HR@6:0.3454,MAP@6:0.1795,NDCG@6:0.2199) [40.8 s] 
+INFO:root:Load model from ../model/PRMGeneral/PRMGeneral__grocery__20261209__lr=0.001__l2=0.0001__tuneranker=0.pt
+INFO:root:
+Dev  After Training: (HR@5:0.3102,MAP@5:0.1737,NDCG@5:0.2074,HR@6:0.3454,MAP@6:0.1795,NDCG@6:0.2199,HR@10:0.4494,MAP@10:0.1922,NDCG@10:0.2523)
+INFO:root:
+Test After Training: (HR@5:0.2746,MAP@5:0.1512,NDCG@5:0.1816,HR@6:0.3084,MAP@6:0.1568,NDCG@6:0.1936,HR@10:0.4007,MAP@10:0.1680,NDCG@10:0.2223)
+INFO:root:Saving all recommendation results to: ../log/PRMGeneral\PRMGeneral__grocery__20261209__lr=0\rec-PRMGeneral-dev.csv
+INFO:root:dev Prediction results saved!
+INFO:root:Saving all recommendation results to: ../log/PRMGeneral\PRMGeneral__grocery__20261209__lr=0\rec-PRMGeneral-test.csv
+INFO:root:test Prediction results saved!
+INFO:root:
+--------------------------------------------- END: 2026-12-09 17:41:47 ---------------------------------------------

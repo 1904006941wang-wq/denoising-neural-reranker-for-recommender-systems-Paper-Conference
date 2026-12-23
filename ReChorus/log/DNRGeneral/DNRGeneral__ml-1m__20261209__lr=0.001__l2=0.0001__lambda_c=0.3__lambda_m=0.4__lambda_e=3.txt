@@ -1,0 +1,82 @@
+INFO:root:Namespace(model_name='DNR', model_mode='General')
+INFO:root:--------------------------------------------- BEGIN: 2026-12-09 16:44:54 ---------------------------------------------
+INFO:root:
+====================================
+ Arguments          | Values        
+====================================
+ batch_size         | 256          
+ d_model            | 128          
+ data_appendix      |              
+ dataset            | ml-1m        
+ dropout            | 0            
+ early_stop         | 3            
+ epoch              | 10           
+ eval_batch_size    | 512          
+ gpu                | 0            
+ impression_idkey   | impression_id
+ l2                 | 0.0001       
+ lambda_adv         | 0.1          
+ lambda_c           | 0.3          
+ lambda_e           | 3            
+ lambda_m           | 0.4          
+ lambda_x           | 0.1          
+ loss_n             | BPR          
+ lr                 | 0.001        
+ main_metric        | NDCG@6       
+ max_candidates     | 50           
+ num_heads          | 4            
+ num_layers         | 2            
+ num_neg            | 1            
+ num_workers        | 0            
+ optimizer          | Adam         
+ random_seed        | 20261209     
+ save_final_results | 1            
+ test_all           | 0            
+ test_max_neg_item  | 49           
+ test_max_pos_item  | 1            
+ topk               | 5,6,10       
+ train_max_neg_item | 49           
+ train_max_pos_item | 1            
+====================================
+INFO:root:Device: cpu
+INFO:root:Reading data from "../../datasets/processed", dataset = "ml-1m" 
+INFO:root:Counting dataset statistics...
+INFO:root:Update impression data -- "# user": 6034, "# item": 3125, "# entry": 10556100
+INFO:root:"# positive interaction": 211122 (2.0%)
+INFO:root:Merging candidate rows by impression_id...
+INFO:root:train impression requests: 93849
+INFO:root:dev impression requests: 57153
+INFO:root:test impression requests: 60120
+INFO:root:Save corpus to ../../datasets/processed\ml-1m\DNRReader.pkl
+INFO:root:#params: 1609218
+INFO:root:DNRGeneral(
+  (user_embedding): Embedding(6035, 128, padding_idx=0)
+  (item_embedding): Embedding(3126, 128, padding_idx=0)
+  (score_projection): Linear(in_features=1, out_features=128, bias=True)
+  (rank_embedding): Embedding(50, 128)
+  (encoder): TransformerEncoder(
+    (layers): ModuleList(
+      (0-1): 2 x TransformerEncoderLayer(
+        (self_attn): MultiheadAttention(
+          (out_proj): NonDynamicallyQuantizableLinear(in_features=128, out_features=128, bias=True)
+        )
+        (linear1): Linear(in_features=128, out_features=512, bias=True)
+        (dropout): Dropout(p=0, inplace=False)
+        (linear2): Linear(in_features=512, out_features=128, bias=True)
+        (norm1): LayerNorm((128,), eps=1e-05, elementwise_affine=True)
+        (norm2): LayerNorm((128,), eps=1e-05, elementwise_affine=True)
+        (dropout1): Dropout(p=0, inplace=False)
+        (dropout2): Dropout(p=0, inplace=False)
+      )
+    )
+  )
+  (output): Linear(in_features=128, out_features=1, bias=True)
+  (noise_generator): Sequential(
+    (0): Linear(in_features=258, out_features=128, bias=True)
+    (1): ReLU()
+    (2): Linear(in_features=128, out_features=1, bias=True)
+    (3): Sigmoid()
+  )
+)
+INFO:root:Test Before Training: (HR@5:0.1575,MAP@5:0.0726,NDCG@5:0.0934,HR@6:0.1859,MAP@6:0.0773,NDCG@6:0.1035,HR@10:0.2976,MAP@10:0.0908,NDCG@10:0.1382)
+INFO:root:Epoch 1     loss=0.1274 [207.2 s]	dev=(HR@6:0.4202,MAP@6:0.2126,NDCG@6:0.2631) [28.6 s] *

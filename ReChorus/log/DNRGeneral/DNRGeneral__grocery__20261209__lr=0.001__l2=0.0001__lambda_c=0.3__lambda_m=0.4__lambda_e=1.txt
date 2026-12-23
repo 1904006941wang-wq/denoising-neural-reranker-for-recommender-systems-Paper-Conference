@@ -1,0 +1,89 @@
+INFO:root:Namespace(model_name='DNR', model_mode='General')
+INFO:root:--------------------------------------------- BEGIN: 2026-12-09 17:37:37 ---------------------------------------------
+INFO:root:
+====================================
+ Arguments          | Values        
+====================================
+ batch_size         | 256          
+ d_model            | 128          
+ data_appendix      |              
+ dataset            | grocery      
+ dropout            | 0            
+ early_stop         | 1            
+ epoch              | 2            
+ eval_batch_size    | 512          
+ gpu                | 0            
+ impression_idkey   | impression_id
+ l2                 | 0.0001       
+ lambda_adv         | 0.1          
+ lambda_c           | 0.3          
+ lambda_e           | 1            
+ lambda_m           | 0.4          
+ lambda_x           | 0.1          
+ loss_n             | BPR          
+ lr                 | 0.001        
+ main_metric        | NDCG@6       
+ max_candidates     | 50           
+ num_heads          | 4            
+ num_layers         | 2            
+ num_neg            | 1            
+ num_workers        | 0            
+ optimizer          | Adam         
+ random_seed        | 20261209     
+ save_final_results | 1            
+ test_all           | 0            
+ test_max_neg_item  | 49           
+ test_max_pos_item  | 1            
+ topk               | 5,6,10       
+ train_max_neg_item | 49           
+ train_max_pos_item | 1            
+====================================
+INFO:root:Device: cpu
+INFO:root:Load corpus from ../../datasets/processed\grocery\DNRReader.pkl
+INFO:root:#params: 3431298
+INFO:root:DNRGeneral(
+  (user_embedding): Embedding(14682, 128, padding_idx=0)
+  (item_embedding): Embedding(8714, 128, padding_idx=0)
+  (score_projection): Linear(in_features=1, out_features=128, bias=True)
+  (rank_embedding): Embedding(50, 128)
+  (encoder): TransformerEncoder(
+    (layers): ModuleList(
+      (0-1): 2 x TransformerEncoderLayer(
+        (self_attn): MultiheadAttention(
+          (out_proj): NonDynamicallyQuantizableLinear(in_features=128, out_features=128, bias=True)
+        )
+        (linear1): Linear(in_features=128, out_features=512, bias=True)
+        (dropout): Dropout(p=0, inplace=False)
+        (linear2): Linear(in_features=512, out_features=128, bias=True)
+        (norm1): LayerNorm((128,), eps=1e-05, elementwise_affine=True)
+        (norm2): LayerNorm((128,), eps=1e-05, elementwise_affine=True)
+        (dropout1): Dropout(p=0, inplace=False)
+        (dropout2): Dropout(p=0, inplace=False)
+      )
+    )
+  )
+  (output): Linear(in_features=128, out_features=1, bias=True)
+  (noise_generator): Sequential(
+    (0): Linear(in_features=258, out_features=128, bias=True)
+    (1): ReLU()
+    (2): Linear(in_features=128, out_features=1, bias=True)
+    (3): Sigmoid()
+  )
+)
+INFO:root:Test Before Training: (HR@5:0.0674,MAP@5:0.0313,NDCG@5:0.0401,HR@6:0.0821,MAP@6:0.0337,NDCG@6:0.0454,HR@10:0.1329,MAP@10:0.0398,NDCG@10:0.0610)
+INFO:root:Epoch 1     loss=0.1910 [39.9 s]	dev=(HR@6:0.5938,MAP@6:0.3603,NDCG@6:0.4200) [5.8 s] *
+INFO:root:Epoch 2     loss=0.1371 [59.2 s]	dev=(HR@6:0.6214,MAP@6:0.5154,NDCG@6:0.5412) [6.1 s] *
+INFO:root:Early stop at 2 based on dev result.
+INFO:root:
+Best Iter(dev)=    2	 dev=(HR@6:0.6214,MAP@6:0.5154,NDCG@6:0.5412) [110.9 s] 
+INFO:root:Load model from ../model/DNRGeneral/DNRGeneral__grocery__20261209__lr=0.001__l2=0.0001__lambda_c=0.3__lambda_m=0.4__lambda_e=1.pt
+INFO:root:
+Dev  After Training: (HR@5:0.5988,MAP@5:0.5116,NDCG@5:0.5332,HR@6:0.6214,MAP@6:0.5154,NDCG@6:0.5412,HR@10:0.6823,MAP@10:0.5228,NDCG@10:0.5602)
+INFO:root:
+Test After Training: (HR@5:0.5972,MAP@5:0.5278,NDCG@5:0.5449,HR@6:0.6158,MAP@6:0.5309,NDCG@6:0.5516,HR@10:0.6721,MAP@10:0.5377,NDCG@10:0.5691)
+INFO:root:Saving all recommendation results to: ../log/DNRGeneral\DNRGeneral__grocery__20261209__lr=0\rec-DNRGeneral-dev.csv
+INFO:root:dev Prediction results saved!
+INFO:root:Saving all recommendation results to: ../log/DNRGeneral\DNRGeneral__grocery__20261209__lr=0\rec-DNRGeneral-test.csv
+INFO:root:test Prediction results saved!
+INFO:root:
+--------------------------------------------- END: 2026-12-09 17:40:06 ---------------------------------------------

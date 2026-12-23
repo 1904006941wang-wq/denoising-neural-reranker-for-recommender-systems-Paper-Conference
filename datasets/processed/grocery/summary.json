@@ -1,0 +1,16 @@
+{
+  "users": 14681,
+  "items": 8713,
+  "retriever_train_interactions": 58484,
+  "impression_queries": {
+    "train": 17877,
+    "dev": 14681,
+    "test": 14681
+  },
+  "candidates_per_impression": 50,
+  "noise_negative_pool": 99,
+  "mf_dimension": 128,
+  "epochs": 5,
+  "seed": 20261209,
+  "split_protocol": "per-user chronological; first 80% of train-period positives fit retriever, remaining 20% train reranker; final 20% held out 10% dev and 10% test (Grocery uses framework dev/test targets)"
+}

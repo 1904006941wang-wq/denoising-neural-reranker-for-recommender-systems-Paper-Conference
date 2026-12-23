@@ -1,0 +1,27 @@
+{
+  "seed": 20261209,
+  "datasets": [
+    "MovieLens-1M",
+    "Grocery"
+  ],
+  "models": [
+    "DNR",
+    "PRM",
+    "SetRank"
+  ],
+  "max_epochs": 2,
+  "batch_size": 256,
+  "eval_batch_size": 512,
+  "learning_rate": 0.001,
+  "weight_decay": 0.0001,
+  "embedding_dim": 128,
+  "DNR": {
+    "lambda_c": 0.3,
+    "lambda_m": 0.4,
+    "lambda_e": 1,
+    "lambda_adv": 0.1,
+    "lambda_x": 0.1
+  },
+  "cpu_only": true,
+  "note": "Two-epoch resource-limited comparison; model checkpoint selected by validation NDCG@6. DNR uses one heuristic-noise warm-up epoch and one learned adversarial-noise epoch. Original-paper datasets, extensive hyperparameter tuning and full convergence were not reproduced."
+}

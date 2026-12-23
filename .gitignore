@@ -1,0 +1,16 @@
+# Large, reproducible data and generated caches
+datasets/raw/
+datasets/processed/**/*.csv
+datasets/processed/**/*.pkl
+datasets/processed/**/*.npz
+
+# Local Python environments and generated artifacts
+ReChorus/.venv/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+ReChorus/src/model/BPRMFImpression/*.pt
+
+# Word layout inspection files
+reports/*_检查.pdf
+reports/check-page-*.png
